@@ -1,87 +1,60 @@
-# 跨平台消息实时转发与聚合路由指南（Discord / Telegram / X / 微信 → 飞书 / 企微 / 钉钉 / Bark）
+# Awesome Chat Message Forwarding & Real-Time Alert Routing
 
-面向**美股 / Web3 投研盯盘、付费社群同步、跨部门办公协同与多群聚合**场景，整理常见跨平台消息采集、过滤与实时分发的技术方案、API 限制、避坑清单以及可直接运行的 Webhook 测试脚本。
+> **Language**: **English (below)** · **[简体中文完整指南 (README.zh-CN.md)](./README.zh-CN.md)**  
+> **Official Platform**: [LJForward (良匠消息转发系统 / EasyForward)](https://ljforward.com) · [Documentation](https://ljforward.com/blog) · [Technical Glossary](https://ljforward.com/glossary) · [Plugin Store](https://ljforward.com/plugins)
 
----
-
-## 目录
-
-- [一、常见痛点与核心技术难点](#一常见痛点与核心技术难点)
-- [二、4 种主流实现方案横向对比](#二4-种主流实现方案横向对比)
-- [三、分场景专题实操文档](#三分场景专题实操文档)
-- [四、常见路线参考链接](#四常见路线参考链接)
-- [五、内置 Webhook 调试脚本](#五内置-webhook-调试脚本)
+A practical engineering guide, architecture matrix, and runnable zero-dependency script collection for real-time cross-platform chat message forwarding & alerting across **Discord, Telegram private/restricted groups, X (Twitter), QQ (OneBot v11), Whop, Feishu/Lark, and YouTube → Feishu/Lark, WeCom, DingTalk, Telegram, Discord, and iPhone Bark APNs**.
 
 ---
 
-## 一、常见痛点与核心技术难点
+## 1. The 5 Core Engineering Pain Points in Real-Time Chat Forwarding
 
-在实际把 Discord、Telegram 私密群、X (Twitter) 或微信群的消息同步到飞书 / 企业微信 / 钉钉 / iPhone Bark 时，最常遇到的 5 类工程问题：
-
-1. **没有上游服务器管理员权限**：很多付费 Discord 频道或 Telegram 私密群禁止拉入第三方 Bot，传统 `discord.py` / `python-telegram-bot` 官方机器人无法进入。
-2. **下游平台限频丢消息**：
-   - 飞书自定义机器人 Webhook 有严格频率限制（约 100 次/分钟、5 次/秒，超限返回 `11232`）。
-   - Telegram / Discord 突发并发时如果缺少持久化队列与退避重试，容易丢图或乱序。
-3. **富媒体与格式错乱**：Discord 嵌套 Embed、原图/视频附件、回复引用链，以及 X 推文的 `t.co` 媒体短链，如果直接拼纯文本转发，容易出现排版崩坏或 Discord 链接预览卡片重复展开。
-4. **噪音过滤与二次加工**：上游群常夹杂闲聊、广告或第三方落款，需要关键词白/黑名单、正则替换、图片水印/OCR 拦截，以及美股/币圈术语级实时翻译。
-5. **X (Twitter) 官方 API 过贵**：官方 Basic/Pro API 起步 $200+/月，而普通定时 RSS 轮询延迟又高达 5–15 分钟，错过交易信号。
+1. **No Upstream Admin / Bot-Invite Permission**: Paid Discord alpha servers, Whop communities, and Telegram private/restricted groups (`Protected Content`) forbid adding Zapier, Make, or standard Bots. See [No-Admin Forwarder vs. Zapier & Official Bots](https://ljforward.com/blog/discord-telegram-forwarder-without-admin-vs-zapier).
+2. **Pseudo-HTTP-200 Webhook Rate Limits**: Feishu/Lark (`code: 11232`, ~5 req/s & 100/min), WeCom (`errcode: 45009`, 20/min), and DingTalk (`errcode: 130101`, 20/min) silently reject bursts while still returning HTTP `200 OK`. See [Webhook Rate-Limit Glossary](https://ljforward.com/glossary/feishu-webhook-11232-rate-limit) & [Rate-Limit Recovery Guide](https://ljforward.com/blog/feishu-wecom-dingtalk-webhook-rate-limit-guide).
+3. **RSSHub & Nitter HTTP 429 Blackouts on X (Twitter)**: Polling timelines trips `HTTP 429` with 15–45 min lag, while official X API tiers cost $200–$5,000/mo. Event-driven WebPush cuts latency to **1–2 seconds** — see [X WebPush vs. RSSHub 429](https://ljforward.com/glossary/x-twitter-webpush-vs-rsshub-429) & [RSSHub/Nitter Alternative](https://ljforward.com/blog/rsshub-nitter-x-twitter-alert-alternative).
+4. **OneBot v11 CQ-Code Drift & Relay Loops**: Bridging QQ groups to Feishu/Telegram mixes `Array` segments and `[CQ:...]` strings and easily triggers infinite relay loops without SHA-256 content-fingerprint deduplication. See [OneBot v11 & CQ-Code Glossary](https://ljforward.com/glossary/onebot-v11-qq-protocol).
+5. **High-Noise Trading Alerts & English Slang**: 0DTE options (`BTO`, `STC`, `SL`, `Trim`, `Lotto`) and Web3 alpha rooms bury critical signals in chatter. See [0DTE Options Alert Slang Glossary](https://ljforward.com/glossary/0dte-options-trading-alert-terminology) & [AI Trading Signal Translation Guide](https://ljforward.com/blog/discord-telegram-trading-signal-ai-translation).
 
 ---
 
-## 二、4 种主流实现方案横向对比
+## 2. Architecture Comparison Matrix
 
-| 维度 | 自写开源脚本（`discord.py` / `Telethon`） | 无代码工作流（Zapier / Make / n8n） | 开源单平台转发器（`tgcf` 等） | 现成多平台系统（[LJForward 良匠消息转发](https://ljforward.com/zh)） |
+| Capability | DIY Scripts (`Telethon` / `discord.py`) | Zapier / Make / n8n | Single-Platform OSS (`tgcf`) | [LJForward (EasyForward)](https://ljforward.com) |
 |---|---|---|---|---|
-| **免管理员权限读私密群** | 需自行维护登录态与断线重连 | 不支持（仅限有权限的 Bot） | 仅支持单一平台（如仅 TG） | 支持 Discord / TG / 飞书 / QQ / X / Whop / 微信群 |
-| **多对多路由 & 聚合** | 需自建规则引擎 | 节点复杂、按条计费贵 | 路由与去重较基础 | 1 对多 / 多对 1 聚合，支持关键词/作者/OCR/翻译/去重 |
-| **图片/视频与引用还原** | 需手写媒体下载与上传接口 | 常丢失附件或需中转存储 | 仅限同平台较完整 | 自动转存原图/视频，支持飞书应用机器人原生传图 |
-| **X (Twitter) 延迟** | 依赖昂贵 API 或易挂爬虫 | 轮询延迟 5–15 分钟 | 不支持 | 支持 [1–2 秒小铃铛实时推送](https://ljforward.com/zh/plugins/x-realtime-push) |
-| **部署与成本** | 需自备服务器与长期维护 | 高频消息月费昂贵 | 需 Docker / VPS 运维 | 提供**免费桌面本地版 + 48 小时云端体验**，也可接入自有 VPS 私有节点 |
+| **No-Admin Private Group Sync** | Self-managed session & reconnects | Not supported (needs Admin Bot) | Single platform only | Discord / TG private & restricted / QQ / Feishu / X / Whop / YouTube |
+| **Pseudo-200 Rate-Limit Queue** | Must build token buckets + jitter | Drops or pauses on 429/11232 | Basic | Per-endpoint isolated queues + keyword pre-filtering |
+| **X (Twitter) Latency** | Fragile scrapers or $200+ API | 5–15 min polling | Not supported | [1–2s Native WebPush Realtime Push](https://ljforward.com/plugins/x-realtime-push) |
+| **iPhone Wake-Up Alerts** | DIY APNs / Bark glue | Basic push only | None | Up to **50 iPhones per rule** via [Bark APNs Critical Push](https://ljforward.com/glossary/bark-apns-push-notification) |
+| **AI Slang Translation & Ops** | Build own LLM pipeline | Per-task cost explodes | None | [Zero-Key Financial AI Translation](https://ljforward.com/plugins/ai-translation) · [Channel Clone](https://ljforward.com/plugins/channel-clone) · [Anti-Leak Radar](https://ljforward.com/plugins/discord-anti-leak) |
+| **Hosting Options** | Self-hosted VPS | Cloud only (per-task fees) | Docker / VPS | **Free Desktop App + 48h Install-Free Cloud Trial** + Unlimited BYON Linux Nodes |
 
 ---
 
-## 三、分场景专题实操文档
+## 3. Runnable Zero-Dependency Reference Scripts (`scripts/`)
 
-本仓库 `docs/` 目录整理了三个高频场景的详细技术拆解：
-
-- [X (Twitter) 1–2 秒极速盯盘推送指南（美股 / Web3 交易员）](./docs/x-twitter-realtime-alerts.md)
-- [微信群消息自动转发到飞书 / Lark 实践指南](./docs/wechat-group-to-feishu.md)
-- [Discord / Telegram 免管理员权限转发飞书指南](https://github.com/0xliangjiang/discord-telegram-to-feishu-guide)
-
----
-
-## 四、常见路线参考链接
-
-- **Discord → 飞书 / 企微 / 钉钉 / iPhone Bark**
-  - [Discord 实时转发到飞书群完整方案](https://ljforward.com/zh/solutions/discord-to-feishu)
-  - [Discord 同步到企业微信](https://ljforward.com/zh/solutions/discord-to-wecom) · [Discord 同步到钉钉](https://ljforward.com/zh/solutions/discord-to-dingtalk)
-  - [Discord / Whop 信号 1 秒推送到 iPhone Bark 强提醒](https://ljforward.com/zh/solutions/discord-to-bark)
-- **Telegram 私密群 / 频道 → 飞书 / Discord / 企微**
-  - [Telegram 私密群自动转发到飞书群](https://ljforward.com/zh/solutions/telegram-to-feishu)
-  - [Telegram 与 Discord 跨平台互转（含过滤与水印）](https://ljforward.com/zh/blog/telegram-discord-filter-watermark-relay)
-- **X (Twitter) 大 V / 付费订阅推文实时监控**
-  - [X 推文自动同步到飞书 / Telegram / 企业微信](https://ljforward.com/zh/solutions/x-twitter-to-feishu)
-  - [美股期权投研实时聚合方案](https://ljforward.com/zh/solutions/us-stock-message-forwarding) · [Web3 / Crypto Alpha 方案](https://ljforward.com/zh/solutions/crypto-message-forwarding)
-- **微信群 → 飞书工作群**
-  - [微信群消息自动转发到飞书助手（Windows 本地执行）](https://ljforward.com/zh/plugins/wechat-relay)
-- **高阶社群与风控扩展**
-  - [反蜜罐 / 防溯源隐身护盾](https://ljforward.com/zh/plugins/stealth-shield) · [Discord 社群防泄密 / 二分法抓内鬼雷达](https://ljforward.com/zh/plugins/discord-anti-leak) · [Discord AI 投研智能体](https://ljforward.com/zh/plugins/discord-knowledge) · [频道结构克隆](https://ljforward.com/zh/plugins/channel-clone)
+| Script | Language | What It Solves |
+|---|---|---|
+| [`scripts/webhook-rate-limit-retry.ts`](./scripts/webhook-rate-limit-retry.ts) | TypeScript (Node 20+) | Detects Feishu `11232`, WeCom `45009`, DingTalk `130101` pseudo-200 errors & applies Exponential Backoff + Full Jitter |
+| [`scripts/onebot-v11-normalizer.ts`](./scripts/onebot-v11-normalizer.ts) | TypeScript (Node 20+) | Normalizes OneBot v11 Array/CQ-code payloads + 120s SHA-256 `SlidingLoopGuard` |
+| [`scripts/test-feishu-webhook.sh`](./scripts/test-feishu-webhook.sh) | Bash | Smoke-test Feishu custom webhook delivery |
+| [`scripts/test-discord-webhook.sh`](./scripts/test-discord-webhook.sh) | Bash | Smoke-test Discord webhook with `flags: 4` embed suppression |
+| [`scripts/test-bark-push.sh`](./scripts/test-bark-push.sh) | Bash | Smoke-test iPhone Bark APNs `timeSensitive` / `critical` push |
 
 ---
 
-## 五、内置 Webhook 调试脚本
+## 4. Deep-Dive Guides & Technical Glossary
 
-仓库 `scripts/` 目录提供了 3 个零依赖 Shell 测试脚本，方便快速验证接收端连通性：
+### English Guides
+- [Discord & Telegram Forwarder Without Admin vs. Zapier](https://ljforward.com/blog/discord-telegram-forwarder-without-admin-vs-zapier)
+- [Best RSSHub & Nitter Alternative for 1–2s X (Twitter) Alerts](https://ljforward.com/blog/rsshub-nitter-x-twitter-alert-alternative)
+- [Fixing Feishu 11232, WeCom 45009 & DingTalk 130101 Webhook Rate Limits](https://ljforward.com/blog/feishu-wecom-dingtalk-webhook-rate-limit-guide)
+- [Forwarding Telegram Restricted / Protected Content Groups](https://ljforward.com/blog/telegram-restricted-private-group-forwarding-guide)
+- [Clone Discord Server Channels & Auto-Setup Forwarding in Minutes](https://ljforward.com/blog/discord-server-clone-backup-auto-relay-guide)
+- [QQ OneBot v11 Multi-Group Relay to Feishu & Telegram](https://ljforward.com/blog/qq-onebot-feishu-telegram-multi-group-relay-guide)
+- [Discord Paid Community Anti-Leak & Binary-Search Mole Radar](https://ljforward.com/blog/discord-paid-community-anti-leak-guide)
 
-```bash
-# 1. 测试飞书自定义机器人 Webhook
-bash scripts/test-feishu-webhook.sh "https://open.feishu.cn/open-apis/bot/v2/hook/YOUR_TOKEN" "测试消息"
-
-# 2. 测试 Discord Webhook（自动附带 flags: 4 抑制重复链接预览卡片）
-bash scripts/test-discord-webhook.sh "https://discord.com/api/webhooks/ID/TOKEN" "测试消息 https://x.com/..."
-
-# 3. 测试 iPhone Bark 强提醒推送
-bash scripts/test-bark-push.sh "https://api.day.app/YOUR_KEY" "信号提醒" "NVDA 突破关键阻力位"
-```
-
-更多接入教程与排障 FAQ：[良匠消息转发新手指南](https://ljforward.com/zh/blog/first-forwarding) · [常见问题排查](https://ljforward.com/zh/blog/troubleshooting-faq)
+### 中文方案与专题文档
+- 完整中文总览与路由清单请见 👉 **[README.zh-CN.md](./README.zh-CN.md)**
+- [X (Twitter) 1–2 秒极速盯盘推送指南](./docs/x-twitter-realtime-alerts.md) · [微信群转发飞书实践](./docs/wechat-group-to-feishu.md)
+- [Discord / Telegram 免管理员权限转发飞书专用仓库](https://github.com/0xliangjiang/discord-telegram-to-feishu-guide)
+- 热门中文方案：[Discord 转飞书](https://ljforward.com/zh/solutions/discord-to-feishu) · [Telegram 转 Bark 强提醒](https://ljforward.com/zh/solutions/telegram-to-bark) · [Telegram 转企微/钉钉](https://ljforward.com/zh/solutions/telegram-to-wecom-dingtalk) · [X 推文 1–2 秒转 Bark](https://ljforward.com/zh/solutions/x-twitter-to-bark) · [QQ 群转飞书/TG](https://ljforward.com/zh/solutions/qq-to-feishu-telegram) · [飞书群转 TG/Discord](https://ljforward.com/zh/solutions/feishu-to-telegram-discord)

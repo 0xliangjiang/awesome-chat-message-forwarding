@@ -1,0 +1,41 @@
+# 跨平台消息实时转发与聚合路由指南（Discord / Telegram / QQ / X / 飞书 → 飞书 / 企微 / 钉钉 / Bark）
+
+> Language: [English](./README.md) · **简体中文**  
+> 官网与文档：[良匠消息转发系统 LJForward](https://ljforward.com/zh) · [中文实战教程目录](https://ljforward.com/zh/blog) · [技术术语百科](https://ljforward.com/zh/glossary) · [插件功能商店](https://ljforward.com/zh/plugins)
+
+面向**美股 / Web3 投研盯盘、付费社群同步、跨境电商选品与多群办公协同**场景，汇总免管理员权限跨平台采集、防限频队列、去重防回环与实时分发的核心架构与可直接运行的脚本。
+
+---
+
+## 一、 核心技术词条与排障专题（2026-12 持续更新）
+
+- **协议与限频核心词条（[术语百科总览](https://ljforward.com/zh/glossary)）**
+  - [飞书 11232 / 企微 45009 / 钉钉 130101 机器人限频与令牌桶退避重试原理](https://ljforward.com/zh/glossary/feishu-webhook-11232-rate-limit)
+  - [OneBot v11 协议、NapCat 与 CQ 码：QQ 群标准化接入与防回环解析](https://ljforward.com/zh/glossary/onebot-v11-qq-protocol)
+  - [X (Twitter) 原生小铃铛 WebPush 事件流 vs RSSHub HTTP 429 轮询对比](https://ljforward.com/zh/glossary/x-twitter-webpush-vs-rsshub-429)
+  - [Bark 与苹果 APNs 突破静音强提醒原理](https://ljforward.com/zh/glossary/bark-apns-push-notification)
+  - [美股 0DTE 末日期权交易提醒高频黑话对照表](https://ljforward.com/zh/glossary/0dte-options-trading-alert-terminology)
+- **热门深度实战教程**
+  - [免管理员权限转发 Discord / Telegram 对比 Zapier 与官方 Bot](https://ljforward.com/zh/blog/discord-telegram-forwarder-without-admin-vs-zapier)
+  - [RSSHub / Nitter 429 失效后的 X 推文 1～2 秒推送替代评测](https://ljforward.com/zh/blog/rsshub-nitter-x-twitter-alert-alternative)
+  - [飞书 11232 / 企微 45009 / 钉钉 130101 机器人限流不丢消息完整方案](https://ljforward.com/zh/blog/feishu-wecom-dingtalk-webhook-rate-limit-guide)
+  - [QQ 群 OneBot v11 与飞书 / Telegram 多群实时同步指南](https://ljforward.com/zh/blog/qq-onebot-feishu-telegram-multi-group-relay-guide)
+  - [Telegram 开启禁止转发/保存的私密群消息实时同步教程](https://ljforward.com/zh/blog/telegram-restricted-private-group-forwarding-guide)
+  - [Discord 服务器频道结构一键克隆与消息自动同步教程](https://ljforward.com/zh/blog/discord-server-clone-backup-auto-relay-guide)
+
+---
+
+## 二、 常见跨平台转发方案直达
+
+- **Discord 来源**：[Discord → 飞书群](https://ljforward.com/zh/solutions/discord-to-feishu) · [Discord → 企业微信](https://ljforward.com/zh/solutions/discord-to-wecom) · [Discord → 钉钉](https://ljforward.com/zh/solutions/discord-to-dingtalk) · [Discord → Telegram](https://ljforward.com/zh/solutions/discord-to-telegram) · [Discord → iPhone Bark](https://ljforward.com/zh/solutions/discord-to-bark)
+- **Telegram 来源**：[Telegram → 飞书群](https://ljforward.com/zh/solutions/telegram-to-feishu) · [Telegram → 企业微信 / 钉钉](https://ljforward.com/zh/solutions/telegram-to-wecom-dingtalk) · [Telegram → Discord](https://ljforward.com/zh/solutions/telegram-to-discord) · [Telegram → iPhone Bark](https://ljforward.com/zh/solutions/telegram-to-bark)
+- **X (Twitter) / QQ / 飞书 / YouTube / Whop 来源**：[X → 飞书](https://ljforward.com/zh/solutions/x-twitter-to-feishu) · [X → Telegram](https://ljforward.com/zh/solutions/x-twitter-to-telegram) · [X → iPhone Bark 1–2 秒强提醒](https://ljforward.com/zh/solutions/x-twitter-to-bark) · [QQ 群 → 飞书 / TG](https://ljforward.com/zh/solutions/qq-to-feishu-telegram) · [飞书群 → TG / Discord](https://ljforward.com/zh/solutions/feishu-to-telegram-discord) · [YouTube → 飞书 / TG / Bark](https://ljforward.com/zh/solutions/youtube-to-feishu-telegram)
+- **插件商店高阶能力**：[X 1–2 秒极速盯盘包](https://ljforward.com/zh/plugins/x-realtime-push) · [免 Key 金融级 AI 实时翻译](https://ljforward.com/zh/plugins/ai-translation) · [反蜜罐隐身护盾](https://ljforward.com/zh/plugins/stealth-shield) · [Discord 防泄密二分法抓内鬼雷达](https://ljforward.com/zh/plugins/discord-anti-leak) · [Discord 会员与卡密管家](https://ljforward.com/zh/plugins/discord-membership) · [频道结构克隆](https://ljforward.com/zh/plugins/channel-clone) · [Discord 智能体](https://ljforward.com/zh/plugins/discord-knowledge)
+
+---
+
+## 三、 内置工程脚本（`scripts/`）
+
+- `scripts/webhook-rate-limit-retry.ts`：识别飞书 `11232`、企微 `45009`、钉钉 `130101` 伪 HTTP 200 限频码并执行 Full Jitter 指数退避重试。
+- `scripts/onebot-v11-normalizer.ts`：统一归一化 OneBot v11 `Array` 消息段与 `CQ 码` 字符串，内置 120s SHA-256 内容指纹防回环守卫。
+- `scripts/test-feishu-webhook.sh` / `test-discord-webhook.sh` / `test-bark-push.sh`：零依赖一键连通性测试脚本。
