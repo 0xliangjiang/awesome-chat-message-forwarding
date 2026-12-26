@@ -16,7 +16,9 @@
   - [Bark 与苹果 APNs 突破静音强提醒原理](https://ljforward.com/zh/glossary/bark-apns-push-notification)
   - [美股 0DTE 末日期权交易提醒高频黑话对照表](https://ljforward.com/zh/glossary/0dte-options-trading-alert-terminology)
 - **热门深度实战教程**
-  - [免管理员权限转发 Discord / Telegram 对比 Zapier 与官方 Bot](https://ljforward.com/zh/blog/discord-telegram-forwarder-without-admin-vs-zapier)
+  - [AI 喊单识别与手机强提醒教程：TypeSafe Jev 240ms + 专属 Bark（bark.channelflow.cn）与 Android Gotify](https://ljforward.com/zh/blog/ai-signal-alert-jev-bark-gotify-guide)（[词条原理](https://ljforward.com/zh/glossary/ai-signal-alert-jev-noul-scoring) · [方案页](https://ljforward.com/zh/solutions/ai-signal-alert-bark-gotify) · [Android Gotify 方案](https://ljforward.com/zh/solutions/discord-telegram-to-gotify)）
+- [微信群消息自动转发到飞书群实操教程](https://ljforward.com/zh/blog/wechat-group-to-feishu-auto-forward-guide)（[本地原理词条](https://ljforward.com/zh/glossary/wechat-group-to-feishu-local-relay) · [方案页](https://ljforward.com/zh/solutions/wechat-to-feishu)）
+- [免管理员权限转发 Discord / Telegram 对比 Zapier 与官方 Bot](https://ljforward.com/zh/blog/discord-telegram-forwarder-without-admin-vs-zapier)
   - [RSSHub / Nitter 429 失效后的 X 推文 1～2 秒推送替代评测](https://ljforward.com/zh/blog/rsshub-nitter-x-twitter-alert-alternative)
   - [飞书 11232 / 企微 45009 / 钉钉 130101 机器人限流不丢消息完整方案](https://ljforward.com/zh/blog/feishu-wecom-dingtalk-webhook-rate-limit-guide)
   - [QQ 群 OneBot v11 与飞书 / Telegram 多群实时同步指南](https://ljforward.com/zh/blog/qq-onebot-feishu-telegram-multi-group-relay-guide)

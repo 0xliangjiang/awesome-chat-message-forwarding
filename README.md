@@ -45,6 +45,7 @@ A practical engineering guide, architecture matrix, and runnable zero-dependency
 ## 4. Deep-Dive Guides & Technical Glossary
 
 ### English Guides
+- [AI Trading Signal Detection (TypeSafe Jev 240ms) + iPhone Bark & Android Gotify Strong Alerts](https://ljforward.com/blog/ai-signal-alert-jev-bark-gotify-guide) ([Glossary](https://ljforward.com/glossary/ai-signal-alert-jev-noul-scoring) · [Lifetime Add-on](https://ljforward.com/plugins/ai-signal-alert))
 - [Discord & Telegram Forwarder Without Admin vs. Zapier](https://ljforward.com/blog/discord-telegram-forwarder-without-admin-vs-zapier)
 - [Best RSSHub & Nitter Alternative for 1–2s X (Twitter) Alerts](https://ljforward.com/blog/rsshub-nitter-x-twitter-alert-alternative)
 - [Fixing Feishu 11232, WeCom 45009 & DingTalk 130101 Webhook Rate Limits](https://ljforward.com/blog/feishu-wecom-dingtalk-webhook-rate-limit-guide)
