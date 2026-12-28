@@ -10,12 +10,14 @@
 ## 一、 核心技术词条与排障专题（2026-12 持续更新）
 
 - **协议与限频核心词条（[术语百科总览](https://ljforward.com/zh/glossary)）**
+  - [KOOK API v3 机器人与入站管道 Webhook 转发机制](https://ljforward.com/zh/glossary/kook-api-v3-bot-webhook-relay)
   - [飞书 11232 / 企微 45009 / 钉钉 130101 机器人限频与令牌桶退避重试原理](https://ljforward.com/zh/glossary/feishu-webhook-11232-rate-limit)
   - [OneBot v11 协议、NapCat 与 CQ 码：QQ 群标准化接入与防回环解析](https://ljforward.com/zh/glossary/onebot-v11-qq-protocol)
   - [X (Twitter) 原生小铃铛 WebPush 事件流 vs RSSHub HTTP 429 轮询对比](https://ljforward.com/zh/glossary/x-twitter-webpush-vs-rsshub-429)
   - [Bark 与苹果 APNs 突破静音强提醒原理](https://ljforward.com/zh/glossary/bark-apns-push-notification)
   - [美股 0DTE 末日期权交易提醒高频黑话对照表](https://ljforward.com/zh/glossary/0dte-options-trading-alert-terminology)
 - **热门深度实战教程**
+  - [Discord 频道一键克隆与实时消息同步到 KOOK（开黑啦）完整指南](https://ljforward.com/zh/blog/discord-to-kook-clone-and-auto-forward-guide)（[词条原理](https://ljforward.com/zh/glossary/kook-api-v3-bot-webhook-relay) · [Discord→KOOK 方案](https://ljforward.com/zh/solutions/discord-to-kook) · [Telegram→KOOK 方案](https://ljforward.com/zh/solutions/telegram-to-kook)）
   - [AI 喊单识别与手机强提醒教程：TypeSafe Jev 240ms + 专属 Bark（bark.channelflow.cn）与 Android Gotify](https://ljforward.com/zh/blog/ai-signal-alert-jev-bark-gotify-guide)（[词条原理](https://ljforward.com/zh/glossary/ai-signal-alert-jev-noul-scoring) · [方案页](https://ljforward.com/zh/solutions/ai-signal-alert-bark-gotify) · [Android Gotify 方案](https://ljforward.com/zh/solutions/discord-telegram-to-gotify)）
 - [微信群消息自动转发到飞书群实操教程](https://ljforward.com/zh/blog/wechat-group-to-feishu-auto-forward-guide)（[本地原理词条](https://ljforward.com/zh/glossary/wechat-group-to-feishu-local-relay) · [方案页](https://ljforward.com/zh/solutions/wechat-to-feishu)）
 - [免管理员权限转发 Discord / Telegram 对比 Zapier 与官方 Bot](https://ljforward.com/zh/blog/discord-telegram-forwarder-without-admin-vs-zapier)
@@ -29,8 +31,8 @@
 
 ## 二、 常见跨平台转发方案直达
 
-- **Discord 来源**：[Discord → 飞书群](https://ljforward.com/zh/solutions/discord-to-feishu) · [Discord → 企业微信](https://ljforward.com/zh/solutions/discord-to-wecom) · [Discord → 钉钉](https://ljforward.com/zh/solutions/discord-to-dingtalk) · [Discord → Telegram](https://ljforward.com/zh/solutions/discord-to-telegram) · [Discord → iPhone Bark](https://ljforward.com/zh/solutions/discord-to-bark)
-- **Telegram 来源**：[Telegram → 飞书群](https://ljforward.com/zh/solutions/telegram-to-feishu) · [Telegram → 企业微信 / 钉钉](https://ljforward.com/zh/solutions/telegram-to-wecom-dingtalk) · [Telegram → Discord](https://ljforward.com/zh/solutions/telegram-to-discord) · [Telegram → iPhone Bark](https://ljforward.com/zh/solutions/telegram-to-bark)
+- **Discord 来源**：[Discord → KOOK（一键克隆+同步）](https://ljforward.com/zh/solutions/discord-to-kook) · [Discord → 飞书群](https://ljforward.com/zh/solutions/discord-to-feishu) · [Discord → 企业微信](https://ljforward.com/zh/solutions/discord-to-wecom) · [Discord → 钉钉](https://ljforward.com/zh/solutions/discord-to-dingtalk) · [Discord → Telegram](https://ljforward.com/zh/solutions/discord-to-telegram) · [Discord → iPhone Bark](https://ljforward.com/zh/solutions/discord-to-bark)
+- **Telegram 来源**：[Telegram → KOOK](https://ljforward.com/zh/solutions/telegram-to-kook) · [Telegram → 飞书群](https://ljforward.com/zh/solutions/telegram-to-feishu) · [Telegram → 企业微信 / 钉钉](https://ljforward.com/zh/solutions/telegram-to-wecom-dingtalk) · [Telegram → Discord](https://ljforward.com/zh/solutions/telegram-to-discord) · [Telegram → iPhone Bark](https://ljforward.com/zh/solutions/telegram-to-bark)
 - **X (Twitter) / QQ / 飞书 / YouTube / Whop 来源**：[X → 飞书](https://ljforward.com/zh/solutions/x-twitter-to-feishu) · [X → Telegram](https://ljforward.com/zh/solutions/x-twitter-to-telegram) · [X → iPhone Bark 1–2 秒强提醒](https://ljforward.com/zh/solutions/x-twitter-to-bark) · [QQ 群 → 飞书 / TG](https://ljforward.com/zh/solutions/qq-to-feishu-telegram) · [飞书群 → TG / Discord](https://ljforward.com/zh/solutions/feishu-to-telegram-discord) · [YouTube → 飞书 / TG / Bark](https://ljforward.com/zh/solutions/youtube-to-feishu-telegram)
 - **插件商店高阶能力**：[X 1–2 秒极速盯盘包](https://ljforward.com/zh/plugins/x-realtime-push) · [免 Key 金融级 AI 实时翻译](https://ljforward.com/zh/plugins/ai-translation) · [反蜜罐隐身护盾](https://ljforward.com/zh/plugins/stealth-shield) · [Discord 防泄密二分法抓内鬼雷达](https://ljforward.com/zh/plugins/discord-anti-leak) · [Discord 会员与卡密管家](https://ljforward.com/zh/plugins/discord-membership) · [频道结构克隆](https://ljforward.com/zh/plugins/channel-clone) · [Discord 智能体](https://ljforward.com/zh/plugins/discord-knowledge)
 

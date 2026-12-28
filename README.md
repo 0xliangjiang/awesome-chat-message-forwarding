@@ -45,6 +45,7 @@ A practical engineering guide, architecture matrix, and runnable zero-dependency
 ## 4. Deep-Dive Guides & Technical Glossary
 
 ### English Guides
+- [KOOK API v3 Bot vs. Inbound Pipeline Webhook Relay & Discord-to-KOOK Cloning](https://ljforward.com/glossary/kook-api-v3-bot-webhook-relay) ([Channel Clone](https://ljforward.com/plugins/channel-clone) · [Discord → KOOK Guide](https://ljforward.com/zh/blog/discord-to-kook-clone-and-auto-forward-guide))
 - [AI Trading Signal Detection (TypeSafe Jev 240ms) + iPhone Bark & Android Gotify Strong Alerts](https://ljforward.com/blog/ai-signal-alert-jev-bark-gotify-guide) ([Glossary](https://ljforward.com/glossary/ai-signal-alert-jev-noul-scoring) · [Lifetime Add-on](https://ljforward.com/plugins/ai-signal-alert))
 - [Discord & Telegram Forwarder Without Admin vs. Zapier](https://ljforward.com/blog/discord-telegram-forwarder-without-admin-vs-zapier)
 - [Best RSSHub & Nitter Alternative for 1–2s X (Twitter) Alerts](https://ljforward.com/blog/rsshub-nitter-x-twitter-alert-alternative)
@@ -58,4 +59,4 @@ A practical engineering guide, architecture matrix, and runnable zero-dependency
 - 完整中文总览与路由清单请见 👉 **[README.zh-CN.md](./README.zh-CN.md)**
 - [X (Twitter) 1–2 秒极速盯盘推送指南](./docs/x-twitter-realtime-alerts.md) · [微信群转发飞书实践](./docs/wechat-group-to-feishu.md)
 - [Discord / Telegram 免管理员权限转发飞书专用仓库](https://github.com/0xliangjiang/discord-telegram-to-feishu-guide)
-- 热门中文方案：[Discord 转飞书](https://ljforward.com/zh/solutions/discord-to-feishu) · [Telegram 转 Bark 强提醒](https://ljforward.com/zh/solutions/telegram-to-bark) · [Telegram 转企微/钉钉](https://ljforward.com/zh/solutions/telegram-to-wecom-dingtalk) · [X 推文 1–2 秒转 Bark](https://ljforward.com/zh/solutions/x-twitter-to-bark) · [QQ 群转飞书/TG](https://ljforward.com/zh/solutions/qq-to-feishu-telegram) · [飞书群转 TG/Discord](https://ljforward.com/zh/solutions/feishu-to-telegram-discord)
+- 热门中文方案：[Discord 克隆与转发到 KOOK](https://ljforward.com/zh/solutions/discord-to-kook) · [Telegram 转 KOOK](https://ljforward.com/zh/solutions/telegram-to-kook) · [Discord 转飞书](https://ljforward.com/zh/solutions/discord-to-feishu) · [Telegram 转 Bark 强提醒](https://ljforward.com/zh/solutions/telegram-to-bark) · [Telegram 转企微/钉钉](https://ljforward.com/zh/solutions/telegram-to-wecom-dingtalk) · [X 推文 1–2 秒转 Bark](https://ljforward.com/zh/solutions/x-twitter-to-bark) · [QQ 群转飞书/TG](https://ljforward.com/zh/solutions/qq-to-feishu-telegram) · [飞书群转 TG/Discord](https://ljforward.com/zh/solutions/feishu-to-telegram-discord)
