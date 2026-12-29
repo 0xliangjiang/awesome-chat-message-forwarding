@@ -10,6 +10,7 @@
 ## 一、 核心技术词条与排障专题（2026-12 持续更新）
 
 - **协议与限频核心词条（[术语百科总览](https://ljforward.com/zh/glossary)）**
+  - [Android Gotify Priority 10 强提醒与免谷歌 FCM WebSocket 推送](https://ljforward.com/zh/glossary/android-gotify-priority-10-alert)
   - [KOOK API v3 机器人与入站管道 Webhook 转发机制](https://ljforward.com/zh/glossary/kook-api-v3-bot-webhook-relay)
   - [飞书 11232 / 企微 45009 / 钉钉 130101 机器人限频与令牌桶退避重试原理](https://ljforward.com/zh/glossary/feishu-webhook-11232-rate-limit)
   - [OneBot v11 协议、NapCat 与 CQ 码：QQ 群标准化接入与防回环解析](https://ljforward.com/zh/glossary/onebot-v11-qq-protocol)
@@ -17,6 +18,7 @@
   - [Bark 与苹果 APNs 突破静音强提醒原理](https://ljforward.com/zh/glossary/bark-apns-push-notification)
   - [美股 0DTE 末日期权交易提醒高频黑话对照表](https://ljforward.com/zh/glossary/0dte-options-trading-alert-terminology)
 - **热门深度实战教程**
+  - [国产安卓手机免谷歌 FCM 接收 Discord / Telegram / X 强提醒：Gotify 自建、Priority 10 响铃与小米/华为防杀后台完整指南](https://ljforward.com/zh/blog/android-gotify-critical-alert-guide)（[词条原理](https://ljforward.com/zh/glossary/android-gotify-priority-10-alert) · [Android Gotify 方案](https://ljforward.com/zh/solutions/discord-telegram-to-gotify)）
   - [Discord 频道一键克隆与实时消息同步到 KOOK（开黑啦）完整指南](https://ljforward.com/zh/blog/discord-to-kook-clone-and-auto-forward-guide)（[词条原理](https://ljforward.com/zh/glossary/kook-api-v3-bot-webhook-relay) · [Discord→KOOK 方案](https://ljforward.com/zh/solutions/discord-to-kook) · [Telegram→KOOK 方案](https://ljforward.com/zh/solutions/telegram-to-kook)）
   - [AI 喊单识别与手机强提醒教程：TypeSafe Jev 240ms + 专属 Bark（bark.channelflow.cn）与 Android Gotify](https://ljforward.com/zh/blog/ai-signal-alert-jev-bark-gotify-guide)（[词条原理](https://ljforward.com/zh/glossary/ai-signal-alert-jev-noul-scoring) · [方案页](https://ljforward.com/zh/solutions/ai-signal-alert-bark-gotify) · [Android Gotify 方案](https://ljforward.com/zh/solutions/discord-telegram-to-gotify)）
 - [微信群消息自动转发到飞书群实操教程](https://ljforward.com/zh/blog/wechat-group-to-feishu-auto-forward-guide)（[本地原理词条](https://ljforward.com/zh/glossary/wechat-group-to-feishu-local-relay) · [方案页](https://ljforward.com/zh/solutions/wechat-to-feishu)）
