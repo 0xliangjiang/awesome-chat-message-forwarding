@@ -45,6 +45,7 @@ A practical engineering guide, architecture matrix, and runnable zero-dependency
 ## 4. Deep-Dive Guides & Technical Glossary
 
 ### English Guides
+- [Discord Role Hierarchy & Automated Membership License-Key Lifecycle](https://ljforward.com/glossary/discord-role-hierarchy-membership-card-key) ([Chinese Card-Key Auto-Role Guide](https://ljforward.com/zh/blog/discord-membership-card-key-auto-role-guide) · [Solution Playbook](https://ljforward.com/zh/solutions/discord-paid-community-membership-card-key) · [Membership Plugin](https://ljforward.com/plugins/discord-membership))
 - [Android Gotify Priority 10 Alert & GMS-Free WebSocket Push](https://ljforward.com/glossary/android-gotify-priority-10-alert) ([Chinese Setup & ROM Keep-Alive Guide](https://ljforward.com/zh/blog/android-gotify-critical-alert-guide) · [Discord / TG / X → Android Gotify](https://ljforward.com/zh/solutions/discord-telegram-to-gotify))
 - [KOOK API v3 Bot vs. Inbound Pipeline Webhook Relay & Discord-to-KOOK Cloning](https://ljforward.com/glossary/kook-api-v3-bot-webhook-relay) ([Channel Clone](https://ljforward.com/plugins/channel-clone) · [Discord → KOOK Guide](https://ljforward.com/zh/blog/discord-to-kook-clone-and-auto-forward-guide))
 - [AI Trading Signal Detection (TypeSafe Jev 240ms) + iPhone Bark & Android Gotify Strong Alerts](https://ljforward.com/blog/ai-signal-alert-jev-bark-gotify-guide) ([Glossary](https://ljforward.com/glossary/ai-signal-alert-jev-noul-scoring) · [Lifetime Add-on](https://ljforward.com/plugins/ai-signal-alert))
