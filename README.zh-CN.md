@@ -10,6 +10,7 @@
 ## 一、 核心技术词条与排障专题（2026-12 持续更新）
 
 - **协议与限频核心词条（[术语百科总览](https://ljforward.com/zh/glossary)）**
+  - [飞书 Webhook 关联应用 image_key 原生传图与原子预上传](https://ljforward.com/zh/glossary/feishu-webhook-app-image-key-relay)
   - [Discord 身份组层级（Role Hierarchy）与付费会员卡密自动核销机制](https://ljforward.com/zh/glossary/discord-role-hierarchy-membership-card-key)
   - [X 小铃铛 WebPush 秒级推送（1～2 秒事件流原理）](https://ljforward.com/zh/glossary/x-twitter-webpush-bell-monitoring)
   - [Android Gotify Priority 10 强提醒与免谷歌 FCM WebSocket 推送](https://ljforward.com/zh/glossary/android-gotify-priority-10-alert)
@@ -20,6 +21,7 @@
   - [Bark 与苹果 APNs 突破静音强提醒原理](https://ljforward.com/zh/glossary/bark-apns-push-notification)
   - [美股 0DTE 末日期权交易提醒高频黑话对照表](https://ljforward.com/zh/glossary/0dte-options-trading-alert-terminology)
 - **热门深度实战教程**
+  - [飞书自定义 Webhook 机器人怎么发原图？关联应用 im/v1/images 代传 image_key 与 Bark 身份组多设备同步指南](https://ljforward.com/zh/blog/feishu-webhook-app-image-upload-bark-group-guide)（[三端防限流广播方案](https://ljforward.com/zh/solutions/feishu-wecom-dingtalk-multi-group-broadcast) · [词条原理](https://ljforward.com/zh/glossary/feishu-webhook-app-image-key-relay)）
   - [Discord 付费社群自动发卡与会员到期管理教程：批量卡密兑换、Role Hierarchy 排障与到期自动撤身份组实战](https://ljforward.com/zh/blog/discord-membership-card-key-auto-role-guide)（[自动发卡方案页](https://ljforward.com/zh/solutions/discord-paid-community-membership-card-key) · [词条原理](https://ljforward.com/zh/glossary/discord-role-hierarchy-membership-card-key) · [会员与卡密管家](https://ljforward.com/zh/plugins/discord-membership)）
   - [2026 X (Twitter) 推文实时监控方案全面对比：官方 API、RSSHub / Nitter 与小铃铛 WebPush 实测](https://ljforward.com/zh/blog/x-twitter-monitoring-rsshub-api-webpush-comparison)（[X→企微/钉钉方案](https://ljforward.com/zh/solutions/x-twitter-to-wecom-dingtalk) · [飞书/企微/钉钉三端防限流广播方案](https://ljforward.com/zh/solutions/feishu-wecom-dingtalk-multi-group-broadcast) · [词条原理](https://ljforward.com/zh/glossary/x-twitter-webpush-bell-monitoring)）
   - [国产安卓手机免谷歌 FCM 接收 Discord / Telegram / X 强提醒：Gotify 自建、Priority 10 响铃与小米/华为防杀后台完整指南](https://ljforward.com/zh/blog/android-gotify-critical-alert-guide)（[词条原理](https://ljforward.com/zh/glossary/android-gotify-priority-10-alert) · [Android Gotify 方案](https://ljforward.com/zh/solutions/discord-telegram-to-gotify)）
