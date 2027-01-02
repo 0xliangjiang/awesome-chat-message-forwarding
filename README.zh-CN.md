@@ -10,6 +10,7 @@
 ## 一、 核心技术词条与排障专题（2027-01 持续更新）
 
 - **协议与限频核心词条（[术语百科总览](https://ljforward.com/zh/glossary)）**
+  - [规则级消息链接清理与 Embed 空字段裁剪（Markdown 保字、括号配平与空消息拦截）](https://ljforward.com/zh/glossary/rule-level-link-stripping-and-embed-pruning)
   - [Discord Embed 卡片保结构 AI 翻译（6000 字符预算与 JSON 槽位批译）](https://ljforward.com/zh/glossary/discord-embed-structure-preserving-ai-translation)
   - [飞书 Webhook 关联应用 image_key 原生传图与原子预上传](https://ljforward.com/zh/glossary/feishu-webhook-app-image-key-relay)
   - [Discord 身份组层级（Role Hierarchy）与付费会员卡密自动核销机制](https://ljforward.com/zh/glossary/discord-role-hierarchy-membership-card-key)
@@ -22,6 +23,7 @@
   - [Bark 与苹果 APNs 突破静音强提醒原理](https://ljforward.com/zh/glossary/bark-apns-push-notification)
   - [美股 0DTE 末日期权交易提醒高频黑话对照表](https://ljforward.com/zh/glossary/0dte-options-trading-alert-terminology)
 - **热门深度实战教程**
+  - [Telegram 与 Discord 多频道自动清洗、规则级去链接与自定义前后缀实战指南](https://ljforward.com/zh/blog/telegram-discord-filter-watermark-relay)（[自动去链接与盲水印清洗方案页](https://ljforward.com/zh/solutions/discord-telegram-link-stripping-watermark-clean) · [链接清理与 Embed 裁剪词条](https://ljforward.com/zh/glossary/rule-level-link-stripping-and-embed-pruning)）
   - [Discord / Telegram 美股期权与加密英文喊单 AI 实时翻译教程：Embed 卡片保结构双语与 0DTE 术语锁定](https://ljforward.com/zh/blog/discord-telegram-trading-signal-ai-translation)（[AI 实时翻译与 Embed 方案页](https://ljforward.com/zh/solutions/discord-telegram-ai-translation) · [Embed 批译词条](https://ljforward.com/zh/glossary/discord-embed-structure-preserving-ai-translation) · [免 Key AI 翻译包](https://ljforward.com/zh/plugins/ai-translation)）
   - [飞书自定义 Webhook 机器人怎么发原图？关联应用 im/v1/images 代传 image_key 与 Bark 身份组多设备同步指南](https://ljforward.com/zh/blog/feishu-webhook-app-image-upload-bark-group-guide)（[三端防限流广播方案](https://ljforward.com/zh/solutions/feishu-wecom-dingtalk-multi-group-broadcast) · [词条原理](https://ljforward.com/zh/glossary/feishu-webhook-app-image-key-relay)）
   - [Discord 付费社群自动发卡与会员到期管理教程：批量卡密兑换、Role Hierarchy 排障与到期自动撤身份组实战](https://ljforward.com/zh/blog/discord-membership-card-key-auto-role-guide)（[自动发卡方案页](https://ljforward.com/zh/solutions/discord-paid-community-membership-card-key) · [词条原理](https://ljforward.com/zh/glossary/discord-role-hierarchy-membership-card-key) · [会员与卡密管家](https://ljforward.com/zh/plugins/discord-membership)）
